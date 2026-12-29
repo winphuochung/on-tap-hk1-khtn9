@@ -258,21 +258,20 @@ button, input, select, textarea {
   padding: 24px 16px;
   position: relative;
   overflow: hidden;
-  background-color: #09202e;
+  background-color: #0b2d39;
   background-image:
-    radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.42) 0%, transparent 45%),
-    radial-gradient(circle at 85% 25%, rgba(14, 165, 233, 0.36) 0%, transparent 48%),
-    radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.35) 0%, transparent 50%),
-    linear-gradient(135deg, #06373a 0%, #0a4f6e 48%, #172554 100%);
+    linear-gradient(135deg, rgba(6, 55, 58, 0.48) 0%, rgba(10, 79, 110, 0.40) 50%, rgba(23, 37, 84, 0.48) 100%),
+    url('./login-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .login-bg-pattern {
   position: absolute;
   inset: 0;
-  background-image:
-    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='1'%3E%3Ccircle cx='60' cy='60' r='28'/%3E%3Cellipse cx='60' cy='60' rx='46' ry='16' transform='rotate(30 60 60)'/%3E%3Cellipse cx='60' cy='60' rx='46' ry='16' transform='rotate(-30 60 60)'/%3E%3Ccircle cx='60' cy='60' r='3' fill='rgba(255,255,255,0.16)'/%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px);
-  background-size: 160px 160px, 28px 28px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 30px 30px;
   pointer-events: none;
 }
 
@@ -282,24 +281,22 @@ button, input, select, textarea {
   width: 100%;
   max-width: 490px;
   overflow: hidden;
-  background-color: #f8fffe;
+  background-color: #f4fbfa;
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(20, 184, 166, 0.16) 0%, transparent 52%),
-    radial-gradient(circle at 100% 100%, rgba(14, 165, 233, 0.14) 0%, transparent 48%),
-    radial-gradient(circle at 0% 95%, rgba(99, 102, 241, 0.10) 0%, transparent 45%),
-    url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(15,118,110,0.055)' stroke-width='1.2'%3E%3Cpolygon points='90,22 148,56 148,124 90,158 32,124 32,56'/%3E%3Ccircle cx='90' cy='90' r='34'/%3E%3Ccircle cx='90' cy='22' r='3.5' fill='rgba(15,118,110,0.08)'/%3E%3Ccircle cx='148' cy='124' r='3.5' fill='rgba(2,132,199,0.08)'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(160deg, #ffffff 0%, #f0fdfa 55%, #eff6ff 100%);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 180px 180px, 100% 100%;
-  background-position: center, center, center, top right, center;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
+    linear-gradient(175deg, rgba(255, 255, 255, 0.80) 0%, rgba(248, 255, 254, 0.86) 48%, rgba(240, 253, 250, 0.78) 100%),
+    url('./login-bg.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
   border-top: 5px solid var(--primary);
   border-radius: var(--radius-lg);
   padding: 32px 26px 26px;
   box-shadow:
     0 25px 65px rgba(2, 16, 36, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 .login-card .form-input {
