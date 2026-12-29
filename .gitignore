@@ -1,0 +1,6 @@
+# Bỏ qua file PDF dung lượng > 100 MB (vượt giới hạn GitHub)
+SGK Khoa học tự nhiên 9-mau.pdf
+
+# Hệ điều hành & tạm
+.DS_Store
+Thumbs.db

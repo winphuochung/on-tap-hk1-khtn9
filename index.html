@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ôn tập & Luyện thi Cuối kì I – KHTN 9 | Trường TH & THCS Phước Hưng</title>
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- ==================== CỔNG ĐĂNG NHẬP ==================== -->
+  <section id="login-screen" class="login-screen" aria-label="Cổng đăng nhập học sinh">
+    <div class="login-bg-pattern" aria-hidden="true"></div>
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="logo-wrap logo-wrap--lg">
+          <img src="./logo.png" alt="Logo Trường TH & THCS Phước Hưng" class="school-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="logo-fallback" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+              <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="3" fill="rgba(15,118,110,0.12)"/>
+              <path d="M20 38c0-9 12-18 12-18s12 9 12 18a12 12 0 0 1-24 0Z" stroke="currentColor" stroke-width="2.5" fill="rgba(15,118,110,0.2)"/>
+              <circle cx="32" cy="36" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <p class="school-name">TRƯỜNG TH &amp; THCS PHƯỚC HƯNG</p>
+        <h1 class="login-title">HỆ THỐNG ÔN TẬP &amp; LUYỆN THI CUỐI KÌ I – KHTN 9 (2026–2027)</h1>
+        <p class="login-subtitle">Chương trình Giáo dục phổ thông 2018 • Đủ 7 Chủ đề • 23 Bài học</p>
+      </div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="student-name" class="form-label">Họ và tên học sinh <span class="required">*</span></label>
+          <input
+            type="text"
+            id="student-name"
+            class="form-input"
+            placeholder="Ví dụ: Nguyễn Văn An"
+            autocomplete="name"
+            required
+          >
+          <small id="name-error" class="form-error" role="alert"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="student-class" class="form-label">Lớp <span class="required">*</span></label>
+          <div class="class-chips" role="group" aria-label="Chọn nhanh lớp">
+            <button type="button" class="chip-btn" data-class="9A1">9A1</button>
+            <button type="button" class="chip-btn" data-class="9A2">9A2</button>
+            <button type="button" class="chip-btn" data-class="9A3">9A3</button>
+            <button type="button" class="chip-btn" data-class="9A4">9A4</button>
+            <button type="button" class="chip-btn" data-class="9A5">9A5</button>
+          </div>
+          <input
+            type="text"
+            id="student-class"
+            class="form-input"
+            placeholder="Hoặc nhập tên lớp (vd: 9A6)"
+            required
+          >
+          <small id="class-error" class="form-error" role="alert"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-submit-btn">
+          <span>Đăng nhập &amp; Bắt đầu ôn tập</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </form>
+
+      <div id="saved-profiles-wrap" class="saved-profiles hidden">
+        <p class="saved-profiles-title">Học sinh đã đăng nhập gần đây:</p>
+        <div id="saved-profiles-list" class="saved-profiles-list"></div>
+      </div>
+
+      <footer class="login-footer">
+        <span>Chương trình Giáo dục phổ thông 2018</span> • <span>Năm học 2026–2027</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== ỨNG DỤNG CHÍNH ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Header / Navbar -->
+    <header class="app-header">
+      <div class="header-left">
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Mở menu điều hướng">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="brand-inline" id="header-brand-btn" role="button" tabindex="0">
+          <div class="logo-wrap logo-wrap--sm">
+            <img src="./logo.png" alt="Logo trường" class="school-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="logo-fallback" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="24" height="24" fill="none">
+                <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="4" fill="rgba(15,118,110,0.12)"/>
+                <circle cx="32" cy="34" r="6" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">KHTN 9 – Ôn tập CK1</span>
+            <span class="brand-sub">TH &amp; THCS Phước Hưng</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-tab active" data-tab="knowledge">Kiến thức &amp; Mô phỏng</button>
+        <button type="button" class="nav-tab" data-tab="practice">Luyện tập theo bài</button>
+        <button type="button" class="nav-tab" data-tab="exam">Phòng thi thử 90'</button>
+        <button type="button" class="nav-tab" data-tab="analytics">Thành tích &amp; Phiếu KQ</button>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" id="sound-toggle-btn" class="icon-btn" title="Bật/Tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">
+          <svg id="sound-on-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="sound-off-icon" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+
+        <div class="student-badge" id="student-badge">
+          <div class="student-avatar" id="student-avatar">HS</div>
+          <div class="student-meta">
+            <span class="student-fullname" id="display-student-name">Học sinh</span>
+            <span class="student-class-tag" id="display-student-class">Lớp 9</span>
+          </div>
+        </div>
+
+        <button type="button" id="logout-btn" class="btn btn-outline btn-sm" title="Đăng xuất / Đổi học sinh">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span class="hide-xs">Đổi HS</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer hidden" aria-hidden="true">
+      <div class="drawer-backdrop" id="drawer-backdrop"></div>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <span class="drawer-title">Menu Ôn tập KHTN 9</span>
+          <button type="button" id="drawer-close-btn" class="icon-btn" aria-label="Đóng menu">✕</button>
+        </div>
+        <div class="drawer-nav">
+          <button type="button" class="drawer-link active" data-tab="knowledge">📘 Kiến thức trọng tâm &amp; Mô phỏng</button>
+          <button type="button" class="drawer-link" data-tab="practice">✍️ Bài tập luyện tập (23 bài)</button>
+          <button type="button" class="drawer-link" data-tab="exam">⏱️ Phòng thi thử 90 phút</button>
+          <button type="button" class="drawer-link" data-tab="analytics">📊 Bảng thành tích &amp; Phiếu kết quả</button>
+        </div>
+        <div class="drawer-footer">
+          <button type="button" id="drawer-logout-btn" class="btn btn-outline btn-block">Đăng xuất / Đổi học sinh</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- ==================== TAB 1: KIẾN THỨC & MÔ PHỎNG ==================== -->
+      <section id="tab-knowledge" class="tab-panel active">
+        <div class="panel-hero">
+          <div>
+            <h2>Kiến thức trọng tâm Cuối kì I (23 Bài học)</h2>
+            <p>Bám sát Ma trận &amp; Bản đặc tả kiểm tra Cuối kì I – Chương trình Giáo dục phổ thông 2018.</p>
+          </div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="lesson-search" placeholder="Tìm nhanh bài học, công thức, từ khóa...">
+          </div>
+        </div>
+
+        <!-- 3 Mô phỏng mini tương tác -->
+        <div class="sim-accordion">
+          <div class="sim-header-bar">
+            <h3>🔬 Phòng thí nghiệm &amp; Mô phỏng tương tác (3 mô hình trọng tâm)</h3>
+            <div class="sim-tabs">
+              <button type="button" class="sim-tab-btn active" data-sim="refraction">1. Khúc xạ &amp; Phản xạ toàn phần</button>
+              <button type="button" class="sim-tab-btn" data-sim="energy">2. Bảo toàn Cơ năng</button>
+              <button type="button" class="sim-tab-btn" data-sim="genetics">3. Phiên mã &amp; Dịch mã</button>
+            </div>
+          </div>
+
+          <!-- Sim 1: Khúc xạ ánh sáng & Phản xạ toàn phần -->
+          <div id="sim-refraction" class="sim-box active">
+            <div class="sim-grid">
+              <div class="sim-canvas-wrap">
+                <svg id="refraction-svg" viewBox="0 0 460 300" class="sim-svg" aria-label="Mô phỏng khúc xạ ánh sáng"></svg>
+              </div>
+              <div class="sim-controls">
+                <h4>Khúc xạ ánh sáng &amp; Phản xạ toàn phần</h4>
+                <div class="control-row">
+                  <label for="sim-media-dir">Chiều truyền tia sáng:</label>
+                  <select id="sim-media-dir" class="form-input">
+                    <option value="air-to-glass">Không khí (n₁ = 1,00) → Thủy tinh (n₂ = 1,50)</option>
+                    <option value="glass-to-air">Thủy tinh (n₁ = 1,50) → Không khí (n₂ = 1,00)</option>
+                    <option value="water-to-air">Nước (n₁ = 1,33) → Không khí (n₂ = 1,00)</option>
+                  </select>
+                </div>
+                <div class="control-row">
+                  <label for="sim-angle-i">Góc tới <span class="mono">i</span>: <strong id="sim-i-val">45°</strong></label>
+                  <input type="range" id="sim-angle-i" min="0" max="85" value="45" step="1">
+                </div>
+                <div id="sim-refraction-readout" class="sim-readout"></div>
+                <p class="sim-hint">Công thức: <strong>n₁ · sin i = n₂ · sin r</strong> • Điều kiện phản xạ toàn phần: n₁ &gt; n₂ và i ≥ i<sub>gh</sub> (sin i<sub>gh</sub> = n₂/n₁).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sim 2: Bảo toàn cơ năng -->
+          <div id="sim-energy" class="sim-box">
+            <div class="sim-grid">
+              <div class="sim-canvas-wrap">
+                <svg id="energy-svg" viewBox="0 0 460 300" class="sim-svg" aria-label="Mô phỏng bảo toàn cơ năng"></svg>
+              </div>
+              <div class="sim-controls">
+                <h4>Bảo toàn Cơ năng khi vật rơi tự do (g = 10 m/s²)</h4>
+                <div class="control-row">
+                  <label for="sim-mass">Khối lượng <span class="mono">m</span>: <strong id="sim-m-val">2 kg</strong></label>
+                  <input type="range" id="sim-mass" min="1" max="20" value="2" step="1">
+                </div>
+                <div class="control-row">
+                  <label for="sim-height-max">Độ cao ban đầu <span class="mono">h<sub>max</sub></span>: <strong id="sim-hmax-val">20 m</strong></label>
+                  <input type="range" id="sim-height-max" min="5" max="45" value="20" step="1">
+                </div>
+                <div class="control-row">
+                  <label for="sim-fall-progress">Vị trí rơi (% quãng đường): <strong id="sim-prog-val">50%</strong></label>
+                  <input type="range" id="sim-fall-progress" min="0" max="100" value="50" step="1">
+                </div>
+                <div id="sim-energy-readout" class="sim-readout"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sim 3: Phiên mã & Dịch mã -->
+          <div id="sim-genetics" class="sim-box">
+            <div class="sim-genetics-wrap">
+              <div class="sim-controls">
+                <h4>Phiên mã (3'→5' → 5'→3') &amp; Dịch mã + Thử đột biến điểm</h4>
+                <div class="control-row">
+                  <label for="sim-dna-preset">Chọn đoạn mạch khuôn DNA mẫu (3'→5'):</label>
+                  <select id="sim-dna-preset" class="form-input">
+                    <option value="TAC GGA TTT GGC">Mẫu 1: 3'–TAC GGA TTT GGC–5'</option>
+                    <option value="TAC CGA CTT GGT">Mẫu 2: 3'–TAC CGA CTT GGT–5'</option>
+                    <option value="TAC TCT AAC GTA">Mẫu 3: 3'–TAC TCT AAC GTA–5'</option>
+                  </select>
+                </div>
+                <div class="control-row">
+                  <label for="sim-dna-input">Hoặc tự nhập mạch khuôn (bội số 3 nucleotide A, T, G, C):</label>
+                  <div class="inline-input-group">
+                    <input type="text" id="sim-dna-input" class="form-input mono" value="TAC GGA TTT GGC" maxlength="36">
+                    <button type="button" id="sim-mutate-btn" class="btn btn-warning btn-sm">⚡ Thử đột biến bộ ba số 3</button>
+                    <button type="button" id="sim-reset-dna-btn" class="btn btn-outline btn-sm">Khôi phục</button>
+                  </div>
+                </div>
+              </div>
+              <div id="sim-genetics-output" class="genetics-output"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bộ lọc 4 nhóm phân môn -->
+        <div class="subject-filter-bar" role="tablist" aria-label="Lọc theo phân môn">
+          <button type="button" class="filter-pill active" data-group="all">Tất cả (23 bài)</button>
+          <button type="button" class="filter-pill" data-group="modau">Mở đầu (Bài 1)</button>
+          <button type="button" class="filter-pill" data-group="vatli">Vật lí (Bài 2–6)</button>
+          <button type="button" class="filter-pill" data-group="hoahoc">Hóa học (Bài 18–28)</button>
+          <button type="button" class="filter-pill" data-group="sinhhoc">Sinh học (Bài 36–41)</button>
+        </div>
+
+        <!-- Bố cục 2 cột: Danh sách bài học + Nội dung bài đang chọn -->
+        <div class="knowledge-layout">
+          <aside class="lesson-sidebar" id="lesson-sidebar" aria-label="Danh sách 23 bài học"></aside>
+          <article class="lesson-detail-card" id="lesson-detail-card"></article>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: LUYỆN TẬP THEO BÀI ==================== -->
+      <section id="tab-practice" class="tab-panel">
+        <div class="panel-hero">
+          <div>
+            <h2>Bài tập ôn luyện theo từng bài học (Đủ 4 dạng)</h2>
+            <p>Mỗi bài gồm: Nhiều lựa chọn • Đúng – Sai • Trả lời ngắn • Tự luận có Rubric chấm điểm.</p>
+          </div>
+          <div class="practice-mode-switch">
+            <button type="button" class="btn btn-primary btn-sm active" id="mode-by-lesson-btn">Theo 23 bài học</button>
+            <button type="button" class="btn btn-outline btn-sm" id="mode-wrong-bank-btn">
+              Kho câu sai cần ôn (<span id="wrong-count-badge">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="practice-by-lesson-view" class="practice-layout">
+          <aside class="lesson-sidebar" id="practice-lesson-sidebar"></aside>
+          <div class="practice-workspace" id="practice-workspace"></div>
+        </div>
+
+        <div id="wrong-bank-view" class="wrong-bank-view hidden"></div>
+      </section>
+
+      <!-- ==================== TAB 3: PHÒNG THI THỬ 90 PHÚT ==================== -->
+      <section id="tab-exam" class="tab-panel">
+        <!-- Màn hình chọn đề -->
+        <div id="exam-lobby" class="exam-lobby">
+          <div class="panel-hero">
+            <div>
+              <h2>Phòng thi thử 90 phút – Chuẩn Ma trận Cuối kì I</h2>
+              <p>Cấu trúc chuẩn 70% Trắc nghiệm (12 nhiều lựa chọn + 2 đúng–sai + 4 trả lời ngắn) &amp; 30% Tự luận (3 câu). Câu hỏi biên soạn mới hoàn toàn.</p>
+            </div>
+          </div>
+          <div id="exam-cards-grid" class="exam-cards-grid"></div>
+        </div>
+
+        <!-- Giao diện làm bài thi -->
+        <div id="exam-room" class="exam-room hidden">
+          <div class="exam-topbar">
+            <div class="exam-title-info">
+              <h3 id="active-exam-title">Đề luyện tập</h3>
+              <span class="exam-badge">90 phút • Thang điểm 10</span>
+            </div>
+            <div class="exam-timer-box" id="exam-timer-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="exam-timer-display" class="mono">90:00</span>
+            </div>
+            <div class="exam-actions">
+              <button type="button" id="exam-submit-btn" class="btn btn-primary btn-sm">Nộp bài &amp; Chấm điểm</button>
+              <button type="button" id="exam-exit-btn" class="btn btn-outline btn-sm">Thoát</button>
+            </div>
+          </div>
+
+          <div class="exam-workspace">
+            <aside class="exam-nav-panel">
+              <div class="exam-nav-legend">
+                <span><i class="dot dot-empty"></i> Chưa làm</span>
+                <span><i class="dot dot-done"></i> Đã làm</span>
+                <span><i class="dot dot-flag"></i> Xem lại</span>
+              </div>
+              <div id="exam-question-grid" class="exam-question-grid"></div>
+            </aside>
+            <div id="exam-questions-container" class="exam-questions-container"></div>
+          </div>
+        </div>
+
+        <!-- Kết quả sau khi nộp bài -->
+        <div id="exam-result-view" class="exam-result-view hidden"></div>
+      </section>
+
+      <!-- ==================== TAB 4: BẢNG THÀNH TÍCH & PHIẾU KQ ==================== -->
+      <section id="tab-analytics" class="tab-panel">
+        <div class="panel-hero">
+          <div>
+            <h2>Bảng thành tích &amp; Phiếu kết quả ôn tập</h2>
+            <p>Theo dõi tiến độ 23 bài học, tỉ lệ làm đúng theo phân môn, chủ đề và mức độ nhận thức.</p>
+          </div>
+          <div class="analytics-actions">
+            <button type="button" id="print-report-btn" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>In / Xuất phiếu kết quả</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="analytics-dashboard"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="mobile-bottom-nav" aria-label="Điều hướng nhanh di động">
+      <button type="button" class="bottom-nav-btn active" data-tab="knowledge">
+        <span class="bnav-icon">📘</span>
+        <span class="bnav-label">Kiến thức</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="practice">
+        <span class="bnav-icon">✍️</span>
+        <span class="bnav-label">Luyện tập</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="exam">
+        <span class="bnav-icon">⏱️</span>
+        <span class="bnav-label">Thi thử</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="analytics">
+        <span class="bnav-icon">📊</span>
+        <span class="bnav-label">Thành tích</span>
+      </button>
+    </nav>
+
+    <footer class="app-footer">
+      <p>Hệ thống ôn tập &amp; luyện thi Cuối kì I – KHTN 9 • <strong>Chương trình Giáo dục phổ thông 2018</strong> • Trường TH &amp; THCS Phước Hưng (2026–2027)</p>
+    </footer>
+  </div>
+
+  <!-- ==================== PHIẾU KẾT QUẢ KHI IN ==================== -->
+  <section id="print-report-sheet" class="print-only" aria-hidden="true"></section>
+
+  <!-- ==================== CONFETTI CANVAS ==================== -->
+  <canvas id="confetti-canvas" class="confetti-canvas hidden" aria-hidden="true"></canvas>
+
+  <script src="./data-lessons.js"></script>
+  <script src="./data-exercises.js"></script>
+  <script src="./data-exams.js"></script>
+  <script src="./simulations.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
