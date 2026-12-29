@@ -1,0 +1,13 @@
+# Chỉ deploy các tệp Web App lên Vercel
+.git
+.gitignore
+.shared
+agents
+rules
+scripts
+skills
+tasks
+workflows
+ARCHITECTURE.md
+mcp_config.json
+*.pdf
